@@ -287,8 +287,10 @@
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/tokens/colors.dart';
 import '../../core/tokens/typography.dart';
@@ -434,6 +436,21 @@ class _BuyCreditPacksScreenState extends State<BuyCreditPacksScreen> {
     }).toList();
   }
 
+  Future<void> _openUrl(String url) async {
+    try {
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('common.link_open_error'.tr()),
+            backgroundColor: VColors.error,
+          ),
+        );
+      }
+    }
+  }
+
   String _badgeForProduct(String title, String identifier) {
     final text = '$title $identifier'.toLowerCase();
 
@@ -550,6 +567,34 @@ class _BuyCreditPacksScreenState extends State<BuyCreditPacksScreen> {
                   const _LegalText(),
 
                   VSpace.v2,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          _openUrl('https://vibelytics.org/privacy.html');
+                        },
+                        child: Text(
+                          'Privacy policy',
+                          style: VType.caption.copyWith(
+                            color: VColors.accentPrimary.withValues(alpha: 1.0),
+                          ),
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          _openUrl('https://vibelytics.org/terms.html');
+                        },
+                        child: Text(
+                          'Terms of service',
+                          style: VType.caption.copyWith(
+                            color: VColors.accentPrimary.withValues(alpha: 1.0),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  VSpace.h2,
                 ],
               ),
             ),
@@ -808,7 +853,7 @@ class _LegalText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      'Payment is charged to your Apple ID. Credit packs are consumable one-time purchases and do not renew.',
+      'Payment is charged to your account. Credit packs are consumable one-time purchases and do not renew.',
       textAlign: TextAlign.center,
       maxLines: 3,
       overflow: TextOverflow.ellipsis,

@@ -303,18 +303,18 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
                           );
                         },
                       ),
-                      Divider(height: 1, color: VColors.border(context)),
-                      _ActionRow(
-                        icon: VIcons.gallery,
-                        label: 'profile.my_photos'.tr(),
-                        onTap: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => const MyPhotosScreen(),
-                            ),
-                          );
-                        },
-                      ),
+                      // Divider(height: 1, color: VColors.border(context)),
+                      // _ActionRow(
+                      //   icon: VIcons.gallery,
+                      //   label: 'profile.my_photos'.tr(),
+                      //   onTap: () {
+                      //     Navigator.of(context).push(
+                      //       MaterialPageRoute(
+                      //         builder: (_) => const MyPhotosScreen(),
+                      //       ),
+                      //     );
+                      //   },
+                      // ),
                       Divider(height: 1, color: VColors.border(context)),
                       _ActionRow(
                         icon: VIcons.photoEnhance,

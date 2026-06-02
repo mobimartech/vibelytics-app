@@ -444,7 +444,11 @@ class LanguageSettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final currentLocale = context.locale;
 
-    final languages = [('en', 'English'), ('ar', 'العربية')];
+    final languages = [
+      ('en', 'English'),
+      ('ar', 'العربية'),
+      ('fr', 'Français'),
+    ];
 
     return Scaffold(
       appBar: StandardScreenAppBar(title: 'settings.language'.tr()),

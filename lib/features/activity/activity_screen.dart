@@ -69,7 +69,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
     });
 
     try {
-      final type = _filterTypes[_selectedFilter.clamp(0, _filterTypes.length - 1)];
+      final type =
+          _filterTypes[_selectedFilter.clamp(0, _filterTypes.length - 1)];
       final result = await ActivityService.instance.getActivities(
         type: type == 'all' ? null : type,
       );
@@ -103,7 +104,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
     setState(() => _isLoadingMore = true);
 
     try {
-      final type = _filterTypes[_selectedFilter.clamp(0, _filterTypes.length - 1)];
+      final type =
+          _filterTypes[_selectedFilter.clamp(0, _filterTypes.length - 1)];
       final result = await ActivityService.instance.getActivities(
         offset: _activities.length,
         type: type == 'all' ? null : type,
@@ -140,19 +142,15 @@ class _ActivityScreenState extends State<ActivityScreen> {
         if (photoId != null && photoUrl != null) {
           Navigator.of(context).push(
             MaterialPageRoute(
-              builder: (_) => PhotoDetailScreen(
-                photoId: photoId,
-                imageUrl: photoUrl,
-              ),
+              builder: (_) =>
+                  PhotoDetailScreen(photoId: photoId, imageUrl: photoUrl),
             ),
           );
           return;
         }
         if (photoId != null) {
           Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => CommentsScreen(photoId: photoId),
-            ),
+            MaterialPageRoute(builder: (_) => CommentsScreen(photoId: photoId)),
           );
           return;
         }
@@ -162,20 +160,16 @@ class _ActivityScreenState extends State<ActivityScreen> {
         final photoId = _resolvePhotoId(item);
         if (photoId != null) {
           Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => CommentsScreen(photoId: photoId),
-            ),
+            MaterialPageRoute(builder: (_) => CommentsScreen(photoId: photoId)),
           );
           return;
         }
         _showNavigationUnavailable();
         return;
       case 'credits_earned':
-        Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => const CreditHistoryScreen(),
-          ),
-        );
+        Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const CreditHistoryScreen()));
         return;
       case 'analysis_complete':
         final analysisId = _resolveAnalysisId(item);
@@ -200,7 +194,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
   }
 
   String? _resolvePhotoId(ActivityItem item) {
-    final photoId = item.relatedEntityId ??
+    final photoId =
+        item.relatedEntityId ??
         _tryParseInt(item.metadata['photo_id']) ??
         _tryParseInt(item.metadata['related_photo_id']) ??
         _tryParseInt(item.metadata['image_id']);
@@ -234,7 +229,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
   }
 
   List<String> _resolveEnhancedPhotoUrls(ActivityItem item) {
-    final raw = item.metadata['enhanced_photo_urls'] ??
+    final raw =
+        item.metadata['enhanced_photo_urls'] ??
         item.metadata['photo_urls'] ??
         item.metadata['photos'] ??
         item.metadata['photo_url'];
@@ -307,7 +303,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       body: SafeArea(
         child: NotificationListener<ScrollNotification>(
           onNotification: (notification) {
@@ -332,42 +327,43 @@ class _ActivityScreenState extends State<ActivityScreen> {
                         VSpace.v4,
                         Text(
                           'activity.title'.tr(),
-                          style: VType.display
-                              .copyWith(color: VColors.text(context)),
-                        ),
-                        VSpace.v4,
-                        // Filter tabs
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            children: [
-                              _FilterChip(
-                                label: 'activity.tab_all'.tr(),
-                                isActive: _selectedFilter == 0,
-                                onTap: () => _onFilterChanged(0),
-                              ),
-                              VSpace.h2,
-                              _FilterChip(
-                                label: 'activity.tab_ratings'.tr(),
-                                isActive: _selectedFilter == 1,
-                                onTap: () => _onFilterChanged(1),
-                              ),
-                              VSpace.h2,
-                              _FilterChip(
-                                label: 'activity.tab_comments'.tr(),
-                                isActive: _selectedFilter == 2,
-                                onTap: () => _onFilterChanged(2),
-                              ),
-                              VSpace.h2,
-                              _FilterChip(
-                                label: 'activity.tab_credits'.tr(),
-                                isActive: _selectedFilter == 3,
-                                onTap: () => _onFilterChanged(3),
-                              ),
-                            ],
+                          style: VType.display.copyWith(
+                            color: VColors.text(context),
                           ),
                         ),
                         VSpace.v4,
+                        // Filter tabs
+                        // SingleChildScrollView(
+                        //   scrollDirection: Axis.horizontal,
+                        //   child: Row(
+                        //     children: [
+                        //       _FilterChip(
+                        //         label: 'activity.tab_all'.tr(),
+                        //         isActive: _selectedFilter == 0,
+                        //         onTap: () => _onFilterChanged(0),
+                        //       ),
+                        //       VSpace.h2,
+                        //       _FilterChip(
+                        //         label: 'activity.tab_ratings'.tr(),
+                        //         isActive: _selectedFilter == 1,
+                        //         onTap: () => _onFilterChanged(1),
+                        //       ),
+                        //       VSpace.h2,
+                        //       _FilterChip(
+                        //         label: 'activity.tab_comments'.tr(),
+                        //         isActive: _selectedFilter == 2,
+                        //         onTap: () => _onFilterChanged(2),
+                        //       ),
+                        //       VSpace.h2,
+                        //       _FilterChip(
+                        //         label: 'activity.tab_credits'.tr(),
+                        //         isActive: _selectedFilter == 3,
+                        //         onTap: () => _onFilterChanged(3),
+                        //       ),
+                        //     ],
+                        //   ),
+                        // ),
+                        // VSpace.v4,
                       ],
                     ),
                   ),
@@ -380,11 +376,17 @@ class _ActivityScreenState extends State<ActivityScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(VIcons.warning, size: 48, color: VColors.textTer(context)),
+                          Icon(
+                            VIcons.warning,
+                            size: 48,
+                            color: VColors.textTer(context),
+                          ),
                           VSpace.v4,
                           Text(
                             _errorMessage!,
-                            style: VType.body.copyWith(color: VColors.textSec(context)),
+                            style: VType.body.copyWith(
+                              color: VColors.textSec(context),
+                            ),
                           ),
                           VSpace.v4,
                           TextButton(
@@ -414,9 +416,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                     ),
                   )
                 else if (_activities.isEmpty)
-                  SliverFillRemaining(
-                    child: _buildEmptyState(),
-                  )
+                  SliverFillRemaining(child: _buildEmptyState())
                 else
                   SliverPadding(
                     padding: VSpace.screenH,
@@ -455,11 +455,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            VIcons.notification,
-            size: 64,
-            color: VColors.textTer(context),
-          ),
+          Icon(VIcons.notification, size: 64, color: VColors.textTer(context)),
           VSpace.v4,
           Text(
             'activity.empty_title'.tr(),
@@ -501,9 +497,7 @@ class _FilterChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: isActive ? VColors.accentPrimary : Colors.transparent,
           borderRadius: BorderRadius.circular(20),
-          border: isActive
-              ? null
-              : Border.all(color: VColors.borderStrong),
+          border: isActive ? null : Border.all(color: VColors.borderStrong),
         ),
         child: Text(
           label,
@@ -517,10 +511,7 @@ class _FilterChip extends StatelessWidget {
 }
 
 class _ActivityTile extends StatelessWidget {
-  const _ActivityTile({
-    required this.item,
-    required this.onTap,
-  });
+  const _ActivityTile({required this.item, required this.onTap});
 
   final ActivityItem item;
   final VoidCallback onTap;
@@ -552,7 +543,9 @@ class _ActivityTile extends StatelessWidget {
                     _displayText,
                     style: VType.body.copyWith(
                       color: VColors.text(context),
-                      fontWeight: item.isRead ? FontWeight.normal : FontWeight.w600,
+                      fontWeight: item.isRead
+                          ? FontWeight.normal
+                          : FontWeight.w600,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -560,7 +553,9 @@ class _ActivityTile extends StatelessWidget {
                   VSpace.v1,
                   Text(
                     _formatTime(item.createdAt),
-                    style: VType.caption.copyWith(color: VColors.textTer(context)),
+                    style: VType.caption.copyWith(
+                      color: VColors.textTer(context),
+                    ),
                   ),
                 ],
               ),
@@ -623,18 +618,18 @@ class _ActivityTile extends StatelessWidget {
   String get _displayText {
     return switch (item.type) {
       'rating_received' => () {
-          final rating = item.metadata['rating'];
-          final ratingText = rating != null ? ' $rating' : '';
-          return 'activity.rating_received'.tr(args: [ratingText]);
-        }(),
+        final rating = item.metadata['rating'];
+        final ratingText = rating != null ? ' $rating' : '';
+        return 'activity.rating_received'.tr(args: [ratingText]);
+      }(),
       'comment_received' => 'activity.comment_received'.tr(),
       'credits_earned' => 'activity.credits_earned'.tr(),
       'analysis_complete' => 'activity.analysis_complete'.tr(),
       'enhancement_ready' => () {
-          final count = item.metadata['photo_count'];
-          final countText = count != null ? '$count ' : '';
-          return 'activity.enhancement_ready'.tr(args: [countText]);
-        }(),
+        final count = item.metadata['photo_count'];
+        final countText = count != null ? '$count ' : '';
+        return 'activity.enhancement_ready'.tr(args: [countText]);
+      }(),
       _ => 'activity.new_activity'.tr(),
     };
   }
