@@ -43,7 +43,7 @@ class PayloadTooLargeException extends ApiException {
 /// Pollers should retry these up to 3× with backoff per api.md §8.
 class TransientServerException extends ApiException {
   TransientServerException(int code)
-      : super('Transient edge error', statusCode: code);
+    : super('Transient edge error', statusCode: code);
 }
 
 /// Vibelytics API Client
@@ -405,6 +405,9 @@ class ApiClient {
           throw NetworkException();
         }
         throw ApiException(error.message ?? 'Unknown error');
+      case DioExceptionType.transformTimeout:
+        // TODO: Handle this case.
+        throw UnimplementedError();
     }
   }
 
@@ -447,7 +450,11 @@ class ApiClient {
       _refreshCompleter!.complete(result);
       return result;
     } catch (e, stackTrace) {
-      AppLogger.e('Token refresh wrapper failed', error: e, stackTrace: stackTrace);
+      AppLogger.e(
+        'Token refresh wrapper failed',
+        error: e,
+        stackTrace: stackTrace,
+      );
       _refreshCompleter!.complete(false);
       return false;
     } finally {

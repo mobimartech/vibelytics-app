@@ -31,7 +31,7 @@ dependencies:
   just_audio: ^0.10.5
 
   # Storage
-  flutter_secure_storage: ^10.2.0
+  flutter_secure_storage: ^11.0.0
   shared_preferences: ^2.5.5
   path_provider: ^2.1.5
 
@@ -39,7 +39,7 @@ dependencies:
   google_sign_in: ^7.2.0
 
   # UI Components
-  shimmer: ^3.0.0
+  shimmer: ^4.0.0
   smooth_page_indicator: ^2.0.1
   flutter_staggered_grid_view: ^0.7.0
   infinite_scroll_pagination: ^5.1.1
@@ -57,7 +57,7 @@ dependencies:
   flutter_displaymode: ^0.7.0
 
   # Background Processing
-  workmanager: ^0.9.0+3
+  workmanager: ^0.10.9
   wakelock_plus: ^1.6.1
 
   # Notifications
@@ -71,7 +71,7 @@ dependencies:
   app_links: ^7.0.0
 
   # Permissions
-  permission_handler: ^12.0.1
+  permission_handler: ^13.0.1
 
 dev_dependencies:
   flutter_test:
