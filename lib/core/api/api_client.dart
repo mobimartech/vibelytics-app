@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'endpoints.dart';
 import 'token_manager.dart';
@@ -93,20 +94,23 @@ class ApiClient {
       ),
     );
 
-    // Add logging interceptor in all modes for debugging
-    _dio.interceptors.add(
-      PrettyDioLogger(
-        requestHeader: true,
-        requestBody: true,
-        responseBody: true,
-        responseHeader: false,
-        error: true,
-        compact: true,
-        logPrint: (obj) {
-          AppLogger.d(obj.toString());
-        },
-      ),
-    );
+    // Never log request headers/bodies in production. AI requests can contain
+    // bearer tokens and Base64-encoded user photos/screenshots.
+    if (kDebugMode) {
+      _dio.interceptors.add(
+        PrettyDioLogger(
+          requestHeader: true,
+          requestBody: true,
+          responseBody: true,
+          responseHeader: false,
+          error: true,
+          compact: true,
+          logPrint: (obj) {
+            AppLogger.d(obj.toString());
+          },
+        ),
+      );
+    }
 
     // Use QueuedInterceptorsWrapper so concurrent 401s queue up and wait
     // for the single refresh to complete, then all retry with the new token.

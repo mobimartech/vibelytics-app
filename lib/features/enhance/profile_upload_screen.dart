@@ -9,6 +9,7 @@ import '../../core/tokens/radii.dart';
 import '../../core/config/credit_costs.dart';
 import '../../core/utils/app_logger.dart';
 import '../../core/services/permission_coordinator.dart';
+import '../../core/services/ai_data_sharing_consent_service.dart';
 import '../../components/buttons/primary_button.dart';
 import '../../components/layout/bottom_action_bar_surface.dart';
 import '../../components/navigation/standard_screen_app_bar.dart';
@@ -68,8 +69,14 @@ class _ProfileUploadScreenState extends State<ProfileUploadScreen> {
     });
   }
 
-  void _startAnalysis() {
+  Future<void> _startAnalysis() async {
     if (_selectedImages.isEmpty || _isNavigating) return;
+
+    final allowed = await AiDataSharingConsentService.instance.ensureConsent(
+      context,
+      AiDataSharingFeature.profileAnalysis,
+    );
+    if (!mounted || !allowed) return;
 
     const cost = CreditCosts.profileAnalysis;
     final balance = MainShell.creditNotifier.value;

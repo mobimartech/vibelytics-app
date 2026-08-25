@@ -8,6 +8,7 @@ import '../../core/tokens/spacing.dart';
 import '../../core/tokens/radii.dart';
 import '../../core/config/credit_costs.dart';
 import '../../core/services/permission_coordinator.dart';
+import '../../core/services/ai_data_sharing_consent_service.dart';
 import '../../core/utils/app_logger.dart';
 import '../../core/utils/image_utils.dart';
 import '../../components/buttons/primary_button.dart';
@@ -65,6 +66,12 @@ class _PhotoEnhanceScreenState extends State<PhotoEnhanceScreen> {
 
   Future<void> _enhancePhoto() async {
     if (_selectedImage == null) return;
+
+    final allowed = await AiDataSharingConsentService.instance.ensureConsent(
+      context,
+      AiDataSharingFeature.photoEnhancement,
+    );
+    if (!mounted || !allowed) return;
 
     const cost = CreditCosts.photoEnhancement;
     final balance = MainShell.creditNotifier.value;

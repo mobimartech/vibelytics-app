@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../core/config/credit_costs.dart';
 import '../../core/config/feature_flags.dart';
 import '../../core/services/permission_coordinator.dart';
+import '../../core/services/ai_data_sharing_consent_service.dart';
 import '../../core/tokens/colors.dart';
 import '../../core/tokens/typography.dart';
 import '../../core/tokens/spacing.dart';
@@ -83,8 +84,14 @@ class _ChatUploadScreenState extends State<ChatUploadScreen> {
     });
   }
 
-  void _startAnalysis() {
+  Future<void> _startAnalysis() async {
     if (_selectedImages.isEmpty || _isNavigating) return;
+
+    final allowed = await AiDataSharingConsentService.instance.ensureConsent(
+      context,
+      AiDataSharingFeature.chatAnalysis,
+    );
+    if (!mounted || !allowed) return;
 
     const cost = CreditCosts.chatAnalysis;
     final balance = MainShell.creditNotifier.value;
