@@ -1,36 +1,26 @@
 {
   "project_info": {
-    "project_number": "866327749261",
-    "project_id": "vibelytics-app",
-    "storage_bucket": "vibelytics-app.appspot.com"
+    "project_number": "624312652818",
+    "project_id": "vibelytics-76b05",
+    "storage_bucket": "vibelytics-76b05.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:866327749261:android:YOUR_APP_ID_HERE",
+        "mobilesdk_app_id": "1:624312652818:android:249b19b74e3e1cc4ea34cb",
         "android_client_info": {
           "package_name": "play.store.vibelytics"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "866327749261-3dt34ouvjloev3euo36m4gep595vpqfq.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "YOUR_API_KEY_HERE"
+          "current_key": "AIzaSyBVPpYpdA93p_p7gBNHFApkj2KEZyULJAI"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "866327749261-3dt34ouvjloev3euo36m4gep595vpqfq.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

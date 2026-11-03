@@ -5,6 +5,9 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
+    // START: FlutterFire Configuration
+    id("com.google.gms.google-services")
+    // END: FlutterFire Configuration
     id("org.jetbrains.kotlin.android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
@@ -19,22 +22,20 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "play.store.vibelytics"
-    compileSdk = 37
-    ndkVersion = "30.0.14904198"
-    buildToolsVersion = "37.0.0"
+   compileSdk = 37
+    ndkVersion = flutter.ndkVersion
 
-    compileOptions {
-        isCoreLibraryDesugaringEnabled = true
-        sourceCompatibility = JavaVersion.VERSION_24
-        targetCompatibility = JavaVersion.VERSION_24
-    }
-
+compileOptions {
+    isCoreLibraryDesugaringEnabled = true
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
     defaultConfig {
         applicationId = "play.store.vibelytics"
         minSdk = 24
         targetSdk = 37
-        versionCode = 11
-        versionName = "1.0.6"
+        versionCode = 15
+        versionName = "1.1.5"
 
         vectorDrawables.useSupportLibrary = true
     }
@@ -43,14 +44,18 @@ android {
         localeFilters += listOf("en", "ar")
     }
 
-    signingConfigs {
-        create("release") {
-            keyAlias = keystoreProperties["keyAlias"] as String?
-            keyPassword = keystoreProperties["keyPassword"] as String?
-            storeFile = keystoreProperties["storeFile"]?.let { File(it as String) }
-            storePassword = keystoreProperties["storePassword"] as String?
+signingConfigs {
+    create("release") {
+        keyAlias = keystoreProperties["keyAlias"] as String?
+        keyPassword = keystoreProperties["keyPassword"] as String?
+
+        storeFile = keystoreProperties["storeFile"]?.let {
+            rootProject.file(it.toString())
         }
+
+        storePassword = keystoreProperties["storePassword"] as String?
     }
+}
 
     buildTypes {
         debug {
@@ -116,11 +121,9 @@ android {
 
 }
 
-// Apply the new compilerOptions DSL at the project root (AGP 9 / Kotlin 2.3+).
-// Replaces the deprecated `kotlinOptions { jvmTarget = "..." }` block.
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_24)
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
