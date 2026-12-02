@@ -26,10 +26,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for ios - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return ios;
       case TargetPlatform.macOS:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for macos - '
@@ -58,5 +55,15 @@ class DefaultFirebaseOptions {
     messagingSenderId: '624312652818',
     projectId: 'vibelytics-76b05',
     storageBucket: 'vibelytics-76b05.firebasestorage.app',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyDgTh5Y4k-YBBwaaoY54jUMWPaTgtp6bqk',
+    appId: '1:624312652818:ios:5f29d15057a3c4e4ea34cb',
+    messagingSenderId: '624312652818',
+    projectId: 'vibelytics-76b05',
+    storageBucket: 'vibelytics-76b05.firebasestorage.app',
+    iosClientId: '624312652818-menri9rfabdrsj001q60e0nqb8teae7k.apps.googleusercontent.com',
+    iosBundleId: 'org.vibelytics.app',
   );
 }

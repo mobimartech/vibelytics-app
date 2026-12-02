@@ -2,10 +2,11 @@ name: vibelytics
 description: 'AI-powered profile analysis, photo enhancement, and community photo rating.'
 publish_to: 'none'
 
-version: 1.0.6+11
+version: 1.1.2+11
 
 environment:
-  sdk: ^3.11.5
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
@@ -37,6 +38,7 @@ dependencies:
 
   # Authentication
   google_sign_in: ^7.2.0
+  google_sign_in_ios: 6.4.0
 
   # UI Components
   shimmer: ^4.0.0
@@ -72,7 +74,7 @@ dependencies:
 
   # Permissions
   permission_handler: ^13.0.1
-  firebase_core: ^5.1.0
+  firebase_core: ^5.2.0
 
 dev_dependencies:
   flutter_test:
@@ -81,6 +83,9 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  config:
+    enable-swift-package-manager: true
 
   assets:
     - assets/images/

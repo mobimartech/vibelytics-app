@@ -1,7 +1,9 @@
 import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+
 import '../api/api_client.dart';
 import '../api/endpoints.dart';
 import '../api/token_manager.dart';
@@ -46,6 +48,8 @@ class AuthService {
   //
   // The server client ID must be the Web OAuth client ID because the backend
   // verifies the Google ID token audience against this value.
+  static const String _googleIOSClientId =
+      '866327749261-9rv09ebud0e617ijt3kdpm66qqtq84js.apps.googleusercontent.com';
   static const String _googleServerClientId =
       '866327749261-3dt34ouvjloev3euo36m4gep595vpqfq.apps.googleusercontent.com';
   static bool get isAppleSignInAvailable => Platform.isIOS || Platform.isMacOS;
@@ -162,6 +166,7 @@ class AuthService {
 
       if (Platform.isIOS) {
         await GoogleSignIn.instance.initialize(
+          clientId: _googleIOSClientId,
           serverClientId: _googleServerClientId,
         );
 

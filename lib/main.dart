@@ -12,68 +12,133 @@ import 'core/services/deep_link_service.dart';
 import 'core/services/purchase_service.dart';
 import 'app.dart';
 
-void main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-
-  // Initialize services
-  await _initializeServices();
-
-  runApp(
-    EasyLocalization(
-      supportedLocales: const [
-        Locale('en'),
-        Locale('ar'),
-        Locale('fr'),
-      ],
-      path: 'assets/translations',
-      fallbackLocale: const Locale('en'),
-      child: Sizer(
-        builder: (context, orientation, deviceType) {
-          return const VibelyticsApp();
-        },
-      ),
-    ),
-  );
+  runApp(const _StartupApp());
 }
 
-Future<void> _initializeServices() async {
-  try {
-    // Initialize localization
-    await EasyLocalization.ensureInitialized();
+/// Render a Flutter frame before running platform-service initialization.
+class _StartupApp extends StatefulWidget {
+  const _StartupApp();
 
-    // Set preferred orientations
-    await SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ]);
+  @override
+  State<_StartupApp> createState() => _StartupAppState();
+}
 
-    // Set high refresh rate on Android
-    if (Platform.isAndroid) {
-      await _setHighRefreshRate();
+class _StartupAppState extends State<_StartupApp> {
+  bool _ready = false;
+  bool _failed = false;
+  String _step = 'Preparing Vibelytics';
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _start();
+    });
+  }
+
+  Future<void> _start() async {
+    try {
+      await _initializeServices((step) {
+        if (mounted) setState(() => _step = step);
+      });
+      if (mounted) setState(() => _ready = true);
+    } catch (error, stackTrace) {
+      debugPrint('[STARTUP] FATAL: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      if (mounted) setState(() => _failed = true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_ready) {
+      return EasyLocalization(
+        supportedLocales: const [Locale('en'), Locale('ar'), Locale('fr')],
+        path: 'assets/translations',
+        fallbackLocale: const Locale('en'),
+        child: Sizer(
+          builder: (context, orientation, deviceType) {
+            return const VibelyticsApp();
+          },
+        ),
+      );
     }
 
-    // Initialize connectivity monitoring (await first check)
-    await ConnectivityService.instance.initialize();
-
-    // Initialize deep link handler (referral links)
-    await DeepLinkService.instance.initialize();
-
-    // Initialize notification plugin (channels/callbacks only, no permission prompt)
-    await NotificationService.instance.initializePlugin();
-
-    // NOTE: Battery optimization and notification permissions are requested
-    // with user consent dialogs in MainShell after app loads
-
-    // Initialize background task manager
-    await BackgroundTaskManager.instance.initialize();
-
-    // Initialize RevenueCat (skips gracefully on unsupported platforms)
-    await PurchaseService.instance.initialize();
-
-    AppLogger.i('App initialized successfully');
-  } catch (e, stackTrace) {
-    AppLogger.e('Error initializing app', error: e, stackTrace: stackTrace);
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData.light(),
+      darkTheme: ThemeData.dark(),
+      home: Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('Vibelytics', style: TextStyle(fontSize: 28)),
+                  const SizedBox(height: 24),
+                  if (!_failed) const CircularProgressIndicator(),
+                  const SizedBox(height: 16),
+                  Text(
+                    _failed
+                        ? 'Unable to start the app. Please close and reopen it.'
+                        : _step,
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
+}
+
+Future<void> _startupStep(
+  String name,
+  Future<void> Function() action, {
+  bool requiredForStartup = false,
+}) async {
+  final stopwatch = Stopwatch()..start();
+  debugPrint('[STARTUP] START: $name');
+  try {
+    await action();
+    debugPrint('[STARTUP] RETURNED: $name (${stopwatch.elapsedMilliseconds}ms)');
+  } catch (error, stackTrace) {
+    debugPrint('[STARTUP] FAILED: $name: $error');
+    debugPrintStack(stackTrace: stackTrace);
+    if (requiredForStartup) rethrow;
+  } finally {
+    stopwatch.stop();
+  }
+}
+
+Future<void> _initializeServices(ValueChanged<String> onStep) async {
+  Future<void> step(String name, Future<void> Function() action,
+      {bool requiredForStartup = false}) async {
+    onStep(name);
+    await _startupStep(name, action, requiredForStartup: requiredForStartup);
+  }
+
+  await step('EasyLocalization', () => EasyLocalization.ensureInitialized(),
+      requiredForStartup: true);
+  await step('SystemChrome', () => SystemChrome.setPreferredOrientations([
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+      ]));
+  if (Platform.isAndroid) {
+    await step('DisplayMode', _setHighRefreshRate);
+  }
+  await step('ConnectivityService', () => ConnectivityService.instance.initialize());
+  await step('DeepLinkService', () => DeepLinkService.instance.initialize());
+  await step('NotificationService', () => NotificationService.instance.initializePlugin());
+  await step('BackgroundTaskManager', () => BackgroundTaskManager.instance.initialize());
+  await step('PurchaseService', () => PurchaseService.instance.initialize());
+  debugPrint('[STARTUP] Initialization sequence finished');
 }
 
 Future<void> _setHighRefreshRate() async {
